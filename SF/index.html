@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【住家菜有機農場】本地有機蔬菜盒（共3–4款）農場直送</title>
+  <style>
+    :root {
+      --bg-page: #f5f5f5;
+      --bg-card: #ffffff;
+      --text-main: #222222;
+      --text-sub: #666666;
+      --text-muted: #999999;
+      --border-light: #eeeeee;
+      --accent-red: #d9232e;
+      --accent-red-soft: #fdecee;
+      --accent-pink: #e56b76;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #e9e9e9;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    .mobile-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg-page);
+      position: relative;
+      padding-bottom: 80px;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 頂部導覽列 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 18px;
+      color: #333333;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .sub-tabs {
+      background: #ffffff;
+      display: flex;
+      gap: 24px;
+      padding: 0 16px;
+      height: 40px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 14px;
+    }
+
+    .tab-btn {
+      position: relative;
+      height: 100%;
+      background: none;
+      border: none;
+      font-size: 14px;
+      color: #555555;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #111111;
+      font-weight: 700;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background: var(--accent-red);
+    }
+
+    /* a) 主圖與相簿觸發區 */
+    .hero-box {
+      position: relative;
+      background: #ffffff;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .hero-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .album-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 卡片 */
+    .card {
+      background: var(--bg-card);
+      padding: 14px;
+      margin-bottom: 8px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .price-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .price-group-tag {
+      font-size: 12px;
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111111;
+      margin-bottom: 8px;
+    }
+
+    .brief-grey {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-sub);
+    }
+
+    .brief-grey p {
+      margin-bottom: 2px;
+    }
+
+    .meta-row {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .policy-item + .policy-item {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .policy-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .policy-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .group-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 3.5px;
+      height: 15px;
+      background: var(--accent-red);
+      border-radius: 2px;
+    }
+
+    .detail-group-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .detail-list {
+      list-style: none;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #333333;
+      padding-left: 4px;
+    }
+
+    .detail-list li::before {
+      content: "- ";
+    }
+
+    .sub-block-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    .photo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-stack img {
+      width: 100%;
+      border-radius: 6px;
+      background: #fafafa;
+      display: block;
+    }
+
+    .sf-text {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #444444;
+    }
+
+    .sf-text p {
+      margin-bottom: 8px;
+    }
+
+    .review-card {
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+
+    .review-more-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #222222;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    /* g) 固定底部購買列 */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 64px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .btn-single, .btn-group {
+      flex: 1;
+      height: 46px;
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .btn-single {
+      border-radius: 999px 0 0 999px;
+      background: var(--accent-pink);
+    }
+
+    .btn-group {
+      border-radius: 0 999px 999px 0;
+      background: var(--accent-red);
+    }
+
+    /* 全螢幕 10 張相簿 Modal */
+    .album-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 60;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .album-modal.open {
+      display: flex;
+    }
+
+    .album-top {
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+    }
+
+    .album-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .album-stage {
+      flex: 1;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      align-items: center;
+    }
+
+    .album-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .album-slide img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    .album-bottom {
+      padding: 12px 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .album-nav-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-frame">
+    <header class="top-nav">
+      <button type="button" class="nav-left" aria-label="返回">&lt;</button>
+      <div class="nav-title">豐生活</div>
+      <div class="nav-right">
+        <span>🛒</span>
+        <span>✕</span>
+      </div>
+    </header>
+
+    <div class="sub-tabs">
+      <button type="button" class="tab-btn active" id="tabDetail" onclick="switchTab('detail')">詳情</button>
+      <button type="button" class="tab-btn" id="tabReviews" onclick="switchTab('reviews')">評價</button>
+    </div>
+
+    <main id="detailView">
+      <!-- a) Box Photo & Album (10 photos total including box.jpeg) -->
+      <section class="hero-box" onclick="openAlbum(0)">
+        <img src="./box.jpeg" alt="【住家菜有機農場】本地有機蔬菜盒（共3–4款）" />
+        <div class="album-pill">相簿 1/10（點擊查看）</div>
+      </section>
+
+      <!-- b) Product Name (Bold) & Brief Details (Grey) -->
+      <section class="card">
+        <div class="price-row">
+          <span class="price-main">HK$161</span>
+          <span class="price-group-tag">3人拼團 HK$146</span>
+        </div>
+        <h1 class="product-title">【住家菜有機農場】本地有機蔬菜盒（共3–4款）農場直送</h1>
+        <div class="brief-grey">
+          <p>商品已包含運費｜產地：香港新界錦田</p>
+          <p>3–4款本地有機蔬菜（約1–1.2kg：2款葉菜＋1–2款非葉菜）</p>
+          <p>贈品：隨機送 本地有機芫茜 或 本地有機紅頭青蔥</p>
+          <p>提示：錦田本地有機種植，受天氣及時令影響，款式、重量及自然差異恕不指定或退換；收貨後請盡快冷藏。</p>
+        </div>
+        <div class="meta-row">
+          <span>19 可售</span>
+          <span>✓ 快遞發貨</span>
+        </div>
+      </section>
+
+      <!-- c) Logistics & Return Policy by SF -->
+      <section class="card">
+        <div class="policy-item">
+          <div class="policy-title">物流政策</div>
+          <div class="policy-desc">所有物流服務由順豐速運提供。</div>
+        </div>
+        <div class="policy-item">
+          <div class="policy-title">退換政策</div>
+          <div class="policy-desc">所有於豐生活平台購買的產品均不設退貨及更換。我們僅對有瑕疵的產品作出特殊的更換處理。</div>
+        </div>
+        <div class="policy-item">
+          <div class="policy-title">拼團規則</div>
+          <div class="group-steps">
+            <span>1. 下單 &amp; 支付</span>
+            <span>2. 分享 &amp; 邀請</span>
+            <span>3. 參加拼團</span>
+            <span>4. 拼團完成</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- d) Product Details by Us + Shortened Disclaimer + Brand Story -->
+      <section class="card">
+        <div class="section-heading">商品詳情</div>
+        <ul class="detail-list">
+          <li>產地：香港新界錦田</li>
+          <li>產品：3至4款本地有機蔬菜</li>
+          <li>重量：約1–1.2kg</li>
+          <li>內容：2款葉菜類 + 1–2款非葉菜類</li>
+          <li>贈品：隨機送 本地有機芫茜 或 本地有機紅頭青蔥</li>
+        </ul>
+
+        <div class="detail-group-title">A) 葉菜類（約300g一份，除非另外標明）隨機兩份</div>
+        <ul class="detail-list">
+          <li>菜芯、白菜、小棠菜、小旺菜、油麥菜、意大利生菜、芥菜、紫芥菜、皇帝菜、瑞士甜菜（莙薘菜）</li>
+          <li>羅馬生菜（約250g一份）</li>
+        </ul>
+
+        <div class="detail-group-title">B) 非葉菜類（約250–300g一份，除非另外標明）隨機兩份</div>
+        <ul class="detail-list">
+          <li>沙葛、橙心蕃薯、甘筍、長紫茄、白茄子、青皮檸檬、四季豆、甜豆、本地薑、薑黃</li>
+          <li>綫椒（約200g一份）、牛角椒（約200g一份）</li>
+          <li>白蘿蔔、青木瓜、椰菜、西芹（約500–600g一件，一件當作兩份計算）</li>
+        </ul>
+
+        <div class="sub-block-title">農場提示</div>
+        <p class="sf-text">錦田本地有機種植，受天氣及時令影響，款式、重量及自然差異恕不指定或退換；收貨後請盡快冷藏。</p>
+
+        <div class="sub-block-title">品牌故事：住家菜有機農場 Organic Farmula</div>
+        <div class="sf-text">
+          <p><strong>Feed the Soils • Feed the Crops</strong><br />健康的土壤，才能種出營養豐富的蔬果</p>
+          <p>「住家菜有機農場 Organic Farmula」堅持零化學農藥，還原生態種植。我們實踐惜物再用的理念，回收本地資源自製天然微生物菌液，為泥土注入豐富養分。</p>
+          <p>每一份收成，都在推動香港減碳、復育本地自然生態和提升蔬菜自給率。支持本地永續農業，由今晚呢餐住家菜開始，讓自己和家人食得健康又放心！</p>
+          <p>農場地址：香港新界錦田七星崗村</p>
+        </div>
+      </section>
+
+      <!-- e) Photos (5 slots) -->
+      <section class="card">
+        <div class="section-heading">實拍與參考圖</div>
+        <div class="photo-stack">
+          <img src="./photo1.jpeg" alt="相片 1" />
+          <img src="./photo2.jpeg" alt="相片 2" />
+          <img src="./photo3.jpeg" alt="相片 3" />
+          <img src="./photo4.jpeg" alt="相片 4" />
+          <img src="./photo5.jpeg" alt="相片 5" />
+        </div>
+      </section>
+
+      <!-- f) Delivery Timeframe / Terms & Conditions / SF Claims / Comments -->
+      <section class="card">
+        <div class="section-heading">發貨時間須知</div>
+        <div class="sf-text">
+          <p>- 星期一至五每日17:00截單。17:00前下單，翌日安排發貨；17:00後下單，則順延至第三日發貨。</p>
+          <p>- 星期五17:00後至星期日的訂單，將統一順延至下星期一安排發貨。</p>
+          <p>- 請大家根據需要預留訂購及配送時間，不便之處，敬請見諒，謝謝！</p>
+          <p>* 如遇公眾假期，發貨安排將順延至下一個工作日，敬請留意。</p>
+          <p>本商品配送範圍：香港本地（不包括偏遠地區），請注意，南丫島、長洲、坪洲等地區及禁區不支持配送。詳細資訊：https://hk.sf-express.com/hk/tc/express/surcharge/remote-area-surcharge</p>
+          <p>運費及配送時效：此商品已包含順豐冷運運費。商品將於截單日後2-7個工作日內送達您選定的收件地址，請留意SFHK APP的物流推送通知取件。</p>
+        </div>
+
+        <div class="sub-block-title">商品條款</div>
+        <div class="sf-text">
+          <p>所有於豐生活平台購買的商品均不設退貨及更換。我們僅對有瑕疵的產品作出特殊的更換處理。</p>
+          <p>商品由第三方供應商提供及負責，頁面展示均為要約邀請，下單後請以頁面商家最終確認訂單為準。</p>
+          <p>順豐速運（香港）有限公司僅作為平台提供推廣及物流服務，對以下事項概不負責：</p>
+          <p>- 商品的品質、材質、功能、安全性或適用性；<br />
+             - 商品的保養、維修、保證或售後服務；<br />
+             - 商品的實際規格、顏色、尺寸與圖片顯示可能有差異（圖片僅供參考）；<br />
+             - 商品包裝內的詳細說明、成分及使用指引。</p>
+          <p>有關商品的任何問題、投訴、退貨、退款或索償，請直接聯絡供應商處理。詳情請以商品實際包裝或供應商提供的資料為準。</p>
+        </div>
+
+        <div class="sub-block-title">順豐致力提供優質產品</div>
+        <div class="sf-text">
+          <p><strong>豐生活品質</strong>：順豐攜手香港品牌及本土企業，構建從「田園直達餐桌，從產地直送全港」的全鏈路服務體系。</p>
+          <p><strong>產地直送</strong>：助力產地直銷，直接連接優質產地與您的餐桌。</p>
+          <p><strong>順豐品質直送</strong>：順豐全港100+自營網點、自營冷運車隊，提供多溫配送一站式服務。</p>
+          <p><strong>專業售後無憂</strong>：如購買的商品有任何問題，請48小時內聯繫在線客服。客服熱線：29292929-7（每日9:00-20:00）。</p>
+        </div>
+
+        <div class="sub-block-title">評價（★★★★★ 5.0 參考樣本）</div>
+        <div class="review-card">
+          <div class="review-meta"><span>9A4C3FB6904E431FA48975998A1258D4 User</span><span>12/11/2026</span></div>
+          <p>靚🙂</p>
+        </div>
+        <div class="review-card">
+          <div class="review-meta"><span>FDB7E2C621704FDF8BE4C049520F0D0F User</span><span>12/09/2026</span></div>
+          <p>收到五款菜 蕃薯葉比較老 有渣 菜</p>
+        </div>
+        <span class="review-more-btn">查看全部</span>
+      </section>
+    </main>
+
+    <main id="reviewsView" class="card hidden">
+      <div class="section-heading">買家評價</div>
+      <div class="review-card">
+        <div class="review-meta"><span>9A4C3FB6904E431FA48975998A1258D4 User</span><span>12/11/2026</span></div>
+        <p>靚🙂</p>
+      </div>
+      <div class="review-card">
+        <div class="review-meta"><span>FDB7E2C621704FDF8BE4C049520F0D0F User</span><span>12/09/2026</span></div>
+        <p>收到五款菜 蕃薯葉比較老 有渣 菜</p>
+      </div>
+    </main>
+
+    <!-- g) Always Floating Buy Bar -->
+    <footer class="bottom-bar">
+      <button type="button" class="btn-single">單獨購買<br />HK$161</button>
+      <button type="button" class="btn-group">組團購買<br />HK$146</button>
+    </footer>
+  </div>
+
+  <!-- 10 張相簿全螢幕 Modal -->
+  <div class="album-modal" id="albumModal" role="dialog" aria-modal="true">
+    <div class="album-top">
+      <button type="button" class="album-close" onclick="closeAlbum()" aria-label="關閉">✕</button>
+      <span id="albumCounter">1/10</span>
+      <span style="width:24px;"></span>
+    </div>
+    <div class="album-stage" id="albumStage"></div>
+    <div class="album-bottom">
+      <button type="button" class="album-nav-btn" onclick="stepAlbum(-1)">上一張</button>
+      <button type="button" class="album-nav-btn" onclick="stepAlbum(1)">下一張</button>
+    </div>
+  </div>
+
+  <script>
+    const albumFiles = [
+      "./box.jpeg",
+      "./album2.jpeg",
+      "./album3.jpeg",
+      "./album4.jpeg",
+      "./album5.jpeg",
+      "./album6.jpeg",
+      "./album7.jpeg",
+      "./album8.jpeg",
+      "./album9.jpeg",
+      "./album10.jpeg"
+    ];
+
+    const stage = document.getElementById("albumStage");
+    const modal = document.getElementById("albumModal");
+    const counter = document.getElementById("albumCounter");
+    let currentIndex = 0;
+
+    albumFiles.forEach((src, i) => {
+      const slide = document.createElement("div");
+      slide.className = "album-slide";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `相簿第 ${i + 1} 張`;
+      slide.appendChild(img);
+      stage.appendChild(slide);
+    });
+
+    function openAlbum(index = 0) {
+      currentIndex = index;
+      modal.classList.add("open");
+      stage.scrollTo({ left: currentIndex * stage.clientWidth, behavior: "instant" });
+      updateCounter();
+    }
+
+    function closeAlbum() {
+      modal.classList.remove("open");
+    }
+
+    function stepAlbum(delta) {
+      currentIndex = (currentIndex + delta + albumFiles.length) % albumFiles.length;
+      stage.scrollTo({ left: currentIndex * stage.clientWidth, behavior: "smooth" });
+      updateCounter();
+    }
+
+    function updateCounter() {
+      counter.textContent = `${currentIndex + 1}/${albumFiles.length}`;
+    }
+
+    stage.addEventListener("scroll", () => {
+      if (!stage.clientWidth) return;
+      currentIndex = Math.min(
+        Math.max(Math.round(stage.scrollLeft / stage.clientWidth), 0),
+        albumFiles.length - 1
+      );
+      updateCounter();
+    });
+
+    function switchTab(tab) {
+      const isDetail = tab === "detail";
+      document.getElementById("detailView").classList.toggle("hidden", !isDetail);
+      document.getElementById("reviewsView").classList.toggle("hidden", isDetail);
+      document.getElementById("tabDetail").classList.toggle("active", isDetail);
+      document.getElementById("tabReviews").classList.toggle("active", !isDetail);
+    }
+  </script>
+</body>
+</html>
