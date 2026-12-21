@@ -37,11 +37,10 @@
       min-height: 100vh;
       background: var(--bg-page);
       position: relative;
-      padding-bottom: 80px;
+      padding-bottom: 84px;
       box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
     }
 
-    /* 頂部導覽列 */
     .top-nav {
       position: sticky;
       top: 0;
@@ -107,7 +106,6 @@
       background: var(--accent-red);
     }
 
-    /* a) 主圖與相簿觸發區 */
     .hero-box {
       position: relative;
       background: #ffffff;
@@ -128,14 +126,13 @@
       position: absolute;
       right: 12px;
       bottom: 12px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
       color: #ffffff;
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    /* 卡片 */
     .card {
       background: var(--bg-card);
       padding: 14px;
@@ -274,6 +271,16 @@
       display: block;
     }
 
+    .img-missing {
+      padding: 16px;
+      border: 1px dashed #d9232e;
+      border-radius: 6px;
+      background: #fdecee;
+      color: #9e1b24;
+      font-size: 12px;
+      text-align: center;
+    }
+
     .sf-text {
       font-size: 12.5px;
       line-height: 1.7;
@@ -309,7 +316,6 @@
       font-size: 12px;
     }
 
-    /* g) 固定底部購買列 */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -348,7 +354,6 @@
       background: var(--accent-red);
     }
 
-    /* 全螢幕 10 張相簿 Modal */
     .album-modal {
       display: none;
       position: fixed;
@@ -444,9 +449,9 @@
     </div>
 
     <main id="detailView">
-      <!-- a) Box Photo & Album (10 photos total including box.jpeg) -->
+      <!-- a) Box Photo & Album (Box.jpeg + Album (1).jpeg – Album (9).jpeg) -->
       <section class="hero-box" onclick="openAlbum(0)">
-        <img src="./box.jpeg" alt="【住家菜有機農場】本地有機蔬菜盒（共3–4款）" />
+        <img id="heroImg" src="./Box.jpeg" alt="【住家菜有機農場】本地有機蔬菜盒（共3–4款）" />
         <div class="album-pill">相簿 1/10（點擊查看）</div>
       </section>
 
@@ -458,9 +463,12 @@
         </div>
         <h1 class="product-title">【住家菜有機農場】本地有機蔬菜盒（共3–4款）農場直送</h1>
         <div class="brief-grey">
-          <p>商品已包含運費｜產地：香港新界錦田</p>
-          <p>3–4款本地有機蔬菜（約1–1.2kg：2款葉菜＋1–2款非葉菜）</p>
-          <p>贈品：隨機送 本地有機芫茜 或 本地有機紅頭青蔥</p>
+          <p>商品已包含運費</p>
+          <p>產地：香港新界錦田</p>
+          <p>產品：3至4款本地有機蔬菜</p>
+          <p>重量：約1–1.2kg</p>
+          <p>內容：2款葉菜類 + 1–2款非葉菜類</p>
+          <p>贈品：隨機送本地有機芫茜或本地有機紅頭青蔥</p>
           <p>提示：錦田本地有機種植，受天氣及時令影響，款式、重量及自然差異恕不指定或退換；收貨後請盡快冷藏。</p>
         </div>
         <div class="meta-row">
@@ -490,7 +498,7 @@
         </div>
       </section>
 
-      <!-- d) Product Details by Us + Shortened Disclaimer + Brand Story -->
+      <!-- d) Product Details by Us + Farm Reminder + Brand Story -->
       <section class="card">
         <div class="section-heading">商品詳情</div>
         <ul class="detail-list">
@@ -503,18 +511,40 @@
 
         <div class="detail-group-title">A) 葉菜類（約300g一份，除非另外標明）隨機兩份</div>
         <ul class="detail-list">
-          <li>菜芯、白菜、小棠菜、小旺菜、油麥菜、意大利生菜、芥菜、紫芥菜、皇帝菜、瑞士甜菜（莙薘菜）</li>
-          <li>羅馬生菜（約250g一份）</li>
+          <li>本地有機菜芯</li>
+          <li>本地有機白菜</li>
+          <li>本地有機小棠菜</li>
+          <li>本地有機小旺菜</li>
+          <li>本地有機油麥菜</li>
+          <li>本地有機意大利生菜</li>
+          <li>本地有機芥菜</li>
+          <li>本地有機紫芥菜</li>
+          <li>本地有機皇帝菜</li>
+          <li>本地有機瑞士甜菜（莙薘菜）</li>
+          <li>本地有機羅馬生菜（約250g一份）</li>
         </ul>
 
         <div class="detail-group-title">B) 非葉菜類（約250–300g一份，除非另外標明）隨機兩份</div>
         <ul class="detail-list">
-          <li>沙葛、橙心蕃薯、甘筍、長紫茄、白茄子、青皮檸檬、四季豆、甜豆、本地薑、薑黃</li>
-          <li>綫椒（約200g一份）、牛角椒（約200g一份）</li>
-          <li>白蘿蔔、青木瓜、椰菜、西芹（約500–600g一件，一件當作兩份計算）</li>
+          <li>本地有機沙葛</li>
+          <li>本地有機橙心蕃薯</li>
+          <li>本地有機甘筍</li>
+          <li>本地有機長紫茄</li>
+          <li>本地有機白茄子</li>
+          <li>本地有機青皮檸檬</li>
+          <li>本地有機四季豆</li>
+          <li>本地有機甜豆</li>
+          <li>本地有機本地薑</li>
+          <li>本地有機薑黃</li>
+          <li>本地有機綫椒（約200g一份）</li>
+          <li>本地有機牛角椒（約200g一份）</li>
+          <li>本地有機白蘿蔔（約500–600g一件，一件當作兩份計算）</li>
+          <li>本地有機青木瓜（約500–600g一件，一件當作兩份計算）</li>
+          <li>本地有機椰菜（約500–600g一件，一件當作兩份計算）</li>
+          <li>本地有機西芹（約500–600g一件，一件當作兩份計算）</li>
         </ul>
 
-        <div class="sub-block-title">農場提示</div>
+        <div class="sub-block-title">農場溫馨提示</div>
         <p class="sf-text">錦田本地有機種植，受天氣及時令影響，款式、重量及自然差異恕不指定或退換；收貨後請盡快冷藏。</p>
 
         <div class="sub-block-title">品牌故事：住家菜有機農場 Organic Farmula</div>
@@ -526,16 +556,10 @@
         </div>
       </section>
 
-      <!-- e) Photos (5 slots) -->
+      <!-- e) Photos (Farm (1).jpeg – Farm (7).jpeg) -->
       <section class="card">
-        <div class="section-heading">實拍與參考圖</div>
-        <div class="photo-stack">
-          <img src="./photo1.jpeg" alt="相片 1" />
-          <img src="./photo2.jpeg" alt="相片 2" />
-          <img src="./photo3.jpeg" alt="相片 3" />
-          <img src="./photo4.jpeg" alt="相片 4" />
-          <img src="./photo5.jpeg" alt="相片 5" />
-        </div>
+        <div class="section-heading">農場與作物實拍</div>
+        <div class="photo-stack" id="farmGallery"></div>
       </section>
 
       <!-- f) Delivery Timeframe / Terms & Conditions / SF Claims / Comments -->
@@ -595,14 +619,12 @@
       </div>
     </main>
 
-    <!-- g) Always Floating Buy Bar -->
     <footer class="bottom-bar">
       <button type="button" class="btn-single">單獨購買<br />HK$161</button>
       <button type="button" class="btn-group">組團購買<br />HK$146</button>
     </footer>
   </div>
 
-  <!-- 10 張相簿全螢幕 Modal -->
   <div class="album-modal" id="albumModal" role="dialog" aria-modal="true">
     <div class="album-top">
       <button type="button" class="album-close" onclick="closeAlbum()" aria-label="關閉">✕</button>
@@ -618,22 +640,28 @@
 
   <script>
     const albumFiles = [
-      "./box.jpeg",
-      "./album2.jpeg",
-      "./album3.jpeg",
-      "./album4.jpeg",
-      "./album5.jpeg",
-      "./album6.jpeg",
-      "./album7.jpeg",
-      "./album8.jpeg",
-      "./album9.jpeg",
-      "./album10.jpeg"
+      "./Box.jpeg",
+      ...Array.from({ length: 9 }, (_, i) => `./Album (${i + 1}).jpeg`)
     ];
+
+    const farmFiles = Array.from({ length: 7 }, (_, i) => `./Farm (${i + 1}).jpeg`);
 
     const stage = document.getElementById("albumStage");
     const modal = document.getElementById("albumModal");
     const counter = document.getElementById("albumCounter");
+    const farmGallery = document.getElementById("farmGallery");
     let currentIndex = 0;
+
+    function attachFallback(img, label) {
+      img.addEventListener("error", () => {
+        const notice = document.createElement("div");
+        notice.className = "img-missing";
+        notice.textContent = `未能載入：${label}（請核對 SF/ 資料夾檔名及大小寫）`;
+        img.replaceWith(notice);
+      }, { once: true });
+    }
+
+    attachFallback(document.getElementById("heroImg"), "./Box.jpeg");
 
     albumFiles.forEach((src, i) => {
       const slide = document.createElement("div");
@@ -641,8 +669,17 @@
       const img = document.createElement("img");
       img.src = src;
       img.alt = `相簿第 ${i + 1} 張`;
+      attachFallback(img, src);
       slide.appendChild(img);
       stage.appendChild(slide);
+    });
+
+    farmFiles.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `農場實拍 ${i + 1}`;
+      attachFallback(img, src);
+      farmGallery.appendChild(img);
     });
 
     function openAlbum(index = 0) {
